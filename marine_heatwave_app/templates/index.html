@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Marine Heatwave Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #6dd5ed, #2193b0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        button {
+            margin-top: 20px;
+            background-color: #2193b0;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #197b96;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #444;
+        }
+        .error {
+            color: red;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Marine Heatwave Prediction</h2>
+        <form method="post">
+            <label for="location">Location:</label>
+            <select name="location" required>
+                <option value="">-- Select Location --</option>
+                <option>Caribbean Sea</option>
+                <option>Galápagos</option>
+                <option>Great Barrier Reef</option>
+                <option>Hawaiian Islands</option>
+                <option>Maldives</option>
+                <option>Red Sea</option>
+                <option>South China Sea</option>
+            </select>
+
+            <label for="sst">Sea Surface Temperature (°C):</label>
+            <input type="number" step="0.01" name="sst" placeholder="e.g. 27.5" required>
+
+            <label for="ph">pH Level:</label>
+            <input type="number" step="0.01" name="ph" placeholder="e.g. 8.1" required>
+
+            <label for="species">Species Observed:</label>
+            <input type="number" name="species" placeholder="e.g. 45" required>
+
+            <label for="month">Month (1-12):</label>
+            <input type="number" name="month" min="1" max="12" placeholder="e.g. 6" required>
+
+            <label for="dayofyear">Day of Year (1-366):</label>
+            <input type="number" name="dayofyear" min="1" max="366" placeholder="e.g. 165" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">Prediction: {{ prediction }}</div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">Error: {{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
